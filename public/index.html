@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="思考整理、創作、献立、翻訳。ChatGPT・Museで使える6種類の設定をコピーまたはJSONでダウンロード。">
+  <meta name="theme-color" content="#ffffff">
+  <title>カスタムGPT 設定ライブラリ</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">設定一覧へ</a>
+  <header class="top wrap">
+    <span class="brand"><img src="./mark.svg" alt="" width="26" height="26"> 設定ライブラリ</span>
+    <span class="edition">ChatGPT / Muse</span>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-label="使い方">
+      <p class="eyebrow">カスタムGPTコレクション</p>
+      <p class="intro">思考整理、創作、献立、翻訳。用途に合わせて選べる6種類の設定です。</p>
+      <p class="intro">各設定をコピーし、新規チャットの冒頭に貼り付けることで、従来のカスタムGPTに近い使い方ができます。</p>
+      <p class="instructions"><b>使い方</b> カードで使うサービスの設定をコピー。ChatGPTは新しいチャット、Museは新しいサイドチャットの最初のメッセージに貼り付けて送信。設定は1チャットに1種類ずつ。</p>
+    </section>
+    <section aria-labelledby="catalog">
+      <div class="section-head"><h1 id="catalog" tabindex="-1">設定一覧</h1><span id="count"></span></div>
+      <p id="load-status" class="load-status" role="status">設定一覧を読み込んでいます…</p>
+      <div class="grid" id="cards"></div>
+      <noscript><p>設定を表示・コピーするには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>設定は貼り付けて使うJSONです。拡張機能のインストールは不要です。</p><p>ご質問等は <a href="https://x.com/hssikk">@hssikk</a> まで。</p></footer>
+  <template id="card">
+    <article class="card">
+      <div class="card-meta"><span class="stamp" aria-hidden="true"><img width="64" height="64" alt="" decoding="async"></span><span class="category"></span></div>
+      <h3></h3><p class="description"></p>
+      <div class="platform-actions"></div>
+    </article>
+  </template>
+  <template id="platform">
+    <div class="platform">
+      <p class="platform-name"></p>
+      <div class="actions">
+        <button type="button" class="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>設定をコピー</span></button>
+        <a class="download" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>JSON</span></a>
+      </div>
+      <p class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </template>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <form method="dialog"><button class="close" aria-label="閉じる">閉じる</button></form>
+    <h2 id="manual-title">設定を手動でコピー</h2>
+    <p id="manual-help">自動でコピーできなかったため、下の全文を選択してコピーしてください。</p>
+    <label for="manual-text">JSON全文</label>
+    <textarea id="manual-text" readonly rows="8" aria-describedby="manual-help" spellcheck="false"></textarea>
+  </dialog>
+</body>
+</html>

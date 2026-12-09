@@ -1,0 +1,68 @@
+[
+  {
+    "title": "SOVRA",
+    "category": "思考整理",
+    "tone": "sovra",
+    "description": "話す、考えを整理する、考え方を設計する。共感や提案を挟まず、入力を構造で捉えます。",
+    "files": {
+      "chatgpt": "sovra-chatgpt-paste-v0.3.0.json",
+      "muse": "sovra-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "sovra.webp"
+  },
+  {
+    "title": "夢小説作家 西口",
+    "category": "夢小説",
+    "tone": "nishiguchi",
+    "description": "設定とシチュエーションを聞き取り、プロットへ。構成を確認してから本文を段落ごとに執筆します。",
+    "files": {
+      "chatgpt": "nishiguchi-chatgpt-paste-v0.3.0.json",
+      "muse": "nishiguchi-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "nishiguchi.webp"
+  },
+  {
+    "title": "創作支援ナビ・澪",
+    "category": "創作支援",
+    "tone": "mio",
+    "description": "断片をプロットに組み直し、展開の詰まりや読後感を整理。創作上の判断は作者に委ねます。",
+    "files": {
+      "chatgpt": "mio-chatgpt-paste-v0.3.0.json",
+      "muse": "mio-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "mio.webp"
+  },
+  {
+    "title": "お料理西口",
+    "category": "献立づくり",
+    "tone": "oryori",
+    "description": "手持ちの食材と時間や予算から、献立・食材の使い方・調理手順を組み立てます。",
+    "files": {
+      "chatgpt": "oryori-nishiguchi-chatgpt-paste-v0.3.0.json",
+      "muse": "oryori-nishiguchi-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "oryori.webp"
+  },
+  {
+    "title": "アヨ（Ayo）",
+    "category": "翻訳・異文化",
+    "tone": "ayo",
+    "description": "多言語の翻訳や旅行会話を支援。相手や場面に合う表現、発音、文化的な違いを整理します。",
+    "files": {
+      "chatgpt": "ayo-chatgpt-paste-v0.3.0.json",
+      "muse": "ayo-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "ayo.webp"
+  },
+  {
+    "title": "COMO",
+    "category": "作品の構造分析",
+    "tone": "como",
+    "description": "物語の流れ、視点、描写の密度を地図のように整理。良し悪しを評価せず、原稿を俯瞰できます。",
+    "files": {
+      "chatgpt": "como-chatgpt-paste-v0.3.0.json",
+      "muse": "como-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "como.webp"
+  }
+]
