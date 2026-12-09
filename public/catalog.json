@@ -11,17 +11,6 @@
     "icon": "sovra.webp"
   },
   {
-    "title": "夢小説作家 西口",
-    "category": "夢小説",
-    "tone": "nishiguchi",
-    "description": "設定とシチュエーションを聞き取り、プロットへ。構成を確認してから本文を段落ごとに執筆します。",
-    "files": {
-      "chatgpt": "nishiguchi-chatgpt-paste-v0.3.0.json",
-      "muse": "nishiguchi-muse-priority-compact-v0.2.5.json"
-    },
-    "icon": "nishiguchi.webp"
-  },
-  {
     "title": "創作支援ナビ・澪",
     "category": "創作支援",
     "tone": "mio",
@@ -31,6 +20,28 @@
       "muse": "mio-muse-priority-compact-v0.2.5.json"
     },
     "icon": "mio.webp"
+  },
+  {
+    "title": "COMO",
+    "category": "作品の構造分析",
+    "tone": "como",
+    "description": "物語の流れ、視点、描写の密度を地図のように整理。良し悪しを評価せず、原稿を俯瞰できます。",
+    "files": {
+      "chatgpt": "como-chatgpt-paste-v0.3.0.json",
+      "muse": "como-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "como.webp"
+  },
+  {
+    "title": "夢小説作家 西口",
+    "category": "夢小説",
+    "tone": "nishiguchi",
+    "description": "設定とシチュエーションを聞き取り、プロットへ。構成を確認してから本文を段落ごとに執筆します。",
+    "files": {
+      "chatgpt": "nishiguchi-chatgpt-paste-v0.3.0.json",
+      "muse": "nishiguchi-muse-priority-compact-v0.2.5.json"
+    },
+    "icon": "nishiguchi.webp"
   },
   {
     "title": "お料理西口",
@@ -53,16 +64,5 @@
       "muse": "ayo-muse-priority-compact-v0.2.5.json"
     },
     "icon": "ayo.webp"
-  },
-  {
-    "title": "COMO",
-    "category": "作品の構造分析",
-    "tone": "como",
-    "description": "物語の流れ、視点、描写の密度を地図のように整理。良し悪しを評価せず、原稿を俯瞰できます。",
-    "files": {
-      "chatgpt": "como-chatgpt-paste-v0.3.0.json",
-      "muse": "como-muse-priority-compact-v0.2.5.json"
-    },
-    "icon": "como.webp"
   }
 ]
