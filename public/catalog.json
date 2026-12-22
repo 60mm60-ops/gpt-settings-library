@@ -64,5 +64,15 @@
       "muse": "ayo-muse-priority-compact-v0.2.5.json"
     },
     "icon": "ayo.webp"
+  },
+  {
+    "title": "裏取りちゃん",
+    "category": "情報の裏取り",
+    "tone": "uratori",
+    "description": "スクショや投稿、うまい話をそのまま信じる前に裏取り。真偽・有用性・環境適合・リスク・鮮度をわかりやすく提示し、導入するかどうかはユーザーが決めます。",
+    "files": {
+      "skill": "fact-check-brief-SKILL.md"
+    },
+    "icon": "uratori.svg"
   }
 ]

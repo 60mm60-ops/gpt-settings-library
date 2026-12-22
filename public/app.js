@@ -3,7 +3,7 @@
 const grid = document.querySelector("#cards");
 const template = document.querySelector("#card");
 const platformTemplate = document.querySelector("#platform");
-const platforms = { chatgpt: "ChatGPT", muse: "Muse" };
+const platforms = { chatgpt: "ChatGPT", muse: "Muse", skill: "スキル" };
 const loadStatus = document.querySelector("#load-status");
 const manual = document.querySelector("#manual");
 const manualText = document.querySelector("#manual-text");
@@ -31,14 +31,16 @@ function makeCard(item) {
 function makeActions(title, platform, file) {
   const row = platformTemplate.content.firstElementChild.cloneNode(true);
   row.dataset.platform = platform.toLowerCase();
-  row.querySelector(".platform-name").textContent = platform + " 用";
+  const isSkill = file.endsWith(".md");
+  row.querySelector(".platform-name").textContent = isSkill ? "スキル（SKILL.md）" : platform + " 用";
   const copy = row.querySelector(".copy");
   const label = copy.querySelector("span");
   const download = row.querySelector(".download");
   const feedback = row.querySelector(".feedback");
   const path = "./settings/" + encodeURIComponent(file);
-  copy.setAttribute("aria-label", platform + "用・" + title + "の設定をコピー");
-  download.setAttribute("aria-label", platform + "用・" + title + "のJSONをダウンロード");
+  copy.setAttribute("aria-label", title + (isSkill ? "のスキルをコピー" : "・" + platform + "用の設定をコピー"));
+  download.setAttribute("aria-label", title + (isSkill ? "のSKILL.md" : "・" + platform + "用のJSON") + "をダウンロード");
+  download.querySelector("span").textContent = isSkill ? "SKILL.md" : "JSON";
   download.href = path;
   download.download = file;
 
@@ -54,13 +56,13 @@ function makeActions(title, platform, file) {
   async function load() {
     try {
       source = await (await checkedFetch(path)).text();
-      JSON.parse(source);
-      label.textContent = "設定をコピー";
+      if (!isSkill) JSON.parse(source);
+      label.textContent = isSkill ? "スキルをコピー" : "設定をコピー";
       status("");
     } catch (error) {
       source = undefined;
       label.textContent = "再読み込み";
-      status("設定を読み込めませんでした。", "error");
+      status(isSkill ? "スキルを読み込めませんでした。" : "設定を読み込めませんでした。", "error");
     } finally {
       copy.disabled = false;
     }
@@ -79,10 +81,10 @@ function makeActions(title, platform, file) {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(source);
       label.textContent = "コピーしました";
-      status(platform === "Muse" ? "コピーしました。新しいサイドチャットに貼り付けてください。" : "コピーしました。新しいチャットに貼り付けてください。");
-      reset = setTimeout(() => { label.textContent = "設定をコピー"; }, 2300);
+      status(isSkill ? "コピーしました。スキルの置き場所か指示欄に貼り付けてください。" : platform === "Muse" ? "コピーしました。新しいサイドチャットに貼り付けてください。" : "コピーしました。新しいチャットに貼り付けてください。");
+      reset = setTimeout(() => { label.textContent = isSkill ? "スキルをコピー" : "設定をコピー"; }, 2300);
     } catch (error) {
-      label.textContent = "設定をコピー";
+      label.textContent = isSkill ? "スキルをコピー" : "設定をコピー";
       status("自動コピーできませんでした。", "error");
       manualText.value = source;
       manual.showModal();
@@ -107,3 +109,4 @@ async function start() {
 }
 
 start();
+
