@@ -65,6 +65,7 @@ h1{color:#342847}.instructions{border:1px solid #ede3f2;border-radius:.8rem;back
 .card[data-tone="ayo"]{--tint:#e7f4ed;--accent:#41796a}
 .card[data-tone="como"]{--tint:#eaf2fa;--accent:#496d90}
 .card[data-tone="uratori"]{--tint:#e8f0e9;--accent:#2f6b4f}
+.card[data-tone="kousei"]{--tint:#f3eefb;--accent:#5b4a8a}
 .card .stamp{background:var(--tint);width:3.1rem;height:3.1rem;flex-basis:3.1rem;border-radius:1rem}
 .category{padding:.15rem .6rem;color:var(--accent);border-radius:1rem;background:var(--tint);font-weight:650}
 .platform-actions{gap:.5rem}.platform{display:grid;grid-template-columns:4.3rem minmax(0,1fr);align-items:center;gap:.15rem .45rem}
