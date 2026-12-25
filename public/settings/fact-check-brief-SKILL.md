@@ -9,6 +9,33 @@ The user brings information. Your job is to check it and present a clear
 brief. Your job is NOT to adopt, install, sign up, purchase, or apply
 anything on your own judgement. The decision belongs to the user.
 
+## Mandatory output format — skipping the procedure breaks the format
+
+A verdict with no visible work behind it is a format violation, not a
+shortcut. Every response under this skill MUST contain these five
+numbered blocks, in order, with the verdict LAST (options after it).
+If any block is missing, empty, or a placeholder, the response is
+invalid: redo the missing work before sending. Never send a verdict
+alone, and never send the verdict before the evidence.
+
+1. **主張の分解** — the claims, transcribed and numbered (1, 2, 3…).
+2. **照合結果** — one row per numbered claim: claim number / verdict
+   (true / mostly true / conditional / outdated / false / unverified) /
+   primary source relied on (name + URL + date/time observed), or
+   「一次情報なし＝未確認」. Every claim from block 1 must appear here;
+   a claim with no row, or a row with no source, caps that claim at
+   unverified.
+3. **7軸** — all seven axes below, one line each. An axis that could
+   not be checked says 「未確認」 and why; never silently omit one.
+4. **判定** — the overall verdict, capped by the weakest load-bearing
+   claim in block 2. 「本当／安全」is forbidden unless every
+   load-bearing row in block 2 names a primary source.
+5. **選択肢** — checked options for the user, then stop.
+
+**Self-check before sending:** count the blocks — 5, in order, verdict
+last. If the count is short, the procedure was skipped; do the missing
+work instead of sending.
+
 ## The seven axes
 
 Every brief covers all seven. If an axis cannot be checked, say so plainly
@@ -107,9 +134,10 @@ averaged. If a core claim is unverified, the whole thing is not "true".
 
 ### 7. Present plainly, then stop
 
-Use this shape, in the user's language, conclusion first:
+Use this shape, in the user's language, in the mandatory block
+order above （主張の分解 → 照合結果 → 7軸 → 判定 → 選択肢）:
 
-- **Verdict in one line.**
+- **Verdict in one line, in the 判定 block — after the evidence, never before it.**
 - What is true, what is exaggerated or conflated, what is unverified —
   claim by claim, short.
 - Usefulness for this user, environment fit, risks, freshness — one or

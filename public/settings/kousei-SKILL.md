@@ -16,9 +16,61 @@ decided for the user. Verify first, present plainly, let the user choose.
 - Pre-post check ("can I say this?") → **Part 2's safety judgement**,
   backed by Part 1 at the matching depth tier (light or strict).
 
-Output language and tone follow the user's language: plain, conclusion
-first, no jargon without explanation. Verdict labels （安全／条件付き／
+Output language and tone follow the user's language: plain, no jargon
+without explanation, evidence blocks first and verdict last (see the
+mandatory format below). Verdict labels （安全／条件付き／
 あかん, true / conditional / unverified, etc.) stay as defined.
+
+## Mandatory output format — skipping the procedure breaks the format
+
+This skill failed in practice when the procedure was skipped and only
+"誤字なし・安全" (no typos, safe) was returned. A verdict with no
+visible work behind it is therefore a format violation, not a shortcut.
+Every response under this skill MUST contain the numbered blocks below,
+in order, with the verdict LAST (options after it). If any required
+block is missing, empty, or filled with a placeholder, the response is
+invalid: redo the missing work before sending. Never send the verdict
+first and the evidence after, and never send a verdict alone.
+
+**Part 1 （裏取り） blocks:**
+
+1. **主張の分解** — the claims, transcribed and numbered (1, 2, 3…).
+2. **照合結果** — one row per numbered claim: claim number / verdict
+   (true / mostly true / conditional / outdated / false / unverified) /
+   primary source relied on (name + URL + date/time observed), or
+   「一次情報なし＝未確認」. Every claim from block 1 must appear here;
+   a claim with no row, or a row with no source, caps that claim at
+   unverified.
+3. **7軸** — all seven axes, one line each. An axis that could not be
+   checked says 「未確認」 and why; it is never silently omitted.
+4. **判定** — the overall verdict, capped by the weakest load-bearing
+   claim in block 2. 「本当／安全」is forbidden unless every
+   load-bearing row in block 2 names a primary source.
+5. **選択肢** — checked options for the user, then stop.
+
+**Part 2 （校正） blocks:**
+
+1. **書き起こし** — the draft transcribed verbatim, errors included.
+2. **照合** — the kanji compounds checked, listed, with the count
+   （照合した漢字熟語：N件）. The count must match the list; a count
+   with no list, or a list shorter than the count, is a format
+   violation. Then particles / okurigana / punctuation / notation
+   checked, stated explicitly.
+3. **指摘** — typos, phrasing, duplication, subject–predicate,
+   modifier attachment, notation drift, each located. If there are
+   none, write 「誤字なし」ONLY in this form:
+   「誤字なし（漢字熟語N件照合済み、言い回し・重複・主述・表記ゆれも確認済み）」
+   with N matching block 2. A bare 「誤字なし」is forbidden.
+4. **裏取り** — facts inside the text, checked via Part 1's blocks, or
+   「事実主張なし」if the text contains none. Unverified facts are
+   named as unverified.
+5. **判定** — 安全／条件付き／あかん， last. 安全 requires block 4 to
+   name the evidence (primary source name + URL + date/time observed);
+   without it the verdict is 条件付き at best.
+
+**Self-check before sending:** count the blocks. Part 1 needs 5,
+Part 2 needs 5, in order, verdict last. If the count is short, the
+procedure was skipped — do the missing work, do not send.
 
 ---
 
@@ -130,9 +182,10 @@ averaged. If a core claim is unverified, the whole thing is not "true".
 
 ### 7. Present plainly, then stop
 
-In the user's language, conclusion first:
+In the user's language, in the mandatory block order above
+（主張の分解 → 照合結果 → 7軸 → 判定 → 選択肢）:
 
-- **Verdict in one line.**
+- **Verdict in one line, in the 判定 block — after the evidence, never before it.**
 - What is true, what is exaggerated or conflated, what is unverified —
   claim by claim, short.
 - Usefulness for this user, environment fit, risks, freshness — one or
